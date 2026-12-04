@@ -1,0 +1,19 @@
+{
+  "name": "lichess",
+  "description": "Read-only access to public Lichess data for Claude Code: players, games, the daily puzzle, engine evaluations, master opening statistics and endgame tablebases. Installs the lichess-mcp server.",
+  "version": "0.2.0",
+  "author": {
+    "name": "jupiutrera",
+    "url": "https://github.com/jupiutrera"
+  },
+  "homepage": "https://github.com/jupiutrera/lichess-mcp",
+  "repository": "https://github.com/jupiutrera/lichess-mcp",
+  "license": "MIT",
+  "keywords": ["chess", "lichess", "mcp", "stockfish", "openings", "tablebase"],
+  "mcpServers": {
+    "lichess": {
+      "command": "npx",
+      "args": ["-y", "@jupiutrera/lichess-mcp@0.2.0"]
+    }
+  }
+}

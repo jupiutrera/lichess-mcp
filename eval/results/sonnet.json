@@ -4,31 +4,36 @@
     "claude-sonnet-5-5"
   ],
   "agent": "Claude Code (claude -p)",
-  "date": "2026-11-27T09:36:20.818Z",
+  "date": "2026-12-04T11:48:06.288Z",
+  "set": "main",
   "cases": 20,
+  "repeat": 1,
   "summary": [
     {
       "condition": "with-server",
       "correct": "20/20",
       "expectedTool": "20/20",
+      "loadedSkill": "0/20",
       "toolCalls": 20,
       "toolErrors": 1,
-      "medianSeconds": 5.3,
-      "totalCostUsd": 0.162
+      "medianSeconds": 4.5,
+      "totalCostUsd": 0.185
     },
     {
       "condition": "no-tools",
-      "correct": "5/20",
+      "correct": "4/20",
       "expectedTool": "0/20",
+      "loadedSkill": "0/20",
       "toolCalls": 0,
       "toolErrors": 0,
-      "medianSeconds": 4.6,
+      "medianSeconds": 4.5,
       "totalCostUsd": 0.184
     }
   ],
   "rows": [
     {
       "id": "player-title",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -38,6 +43,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -48,11 +54,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4,
-      "costUsd": 0.0066695999999999995
+      "seconds": 5.2,
+      "costUsd": 0.0077826
     },
     {
       "id": "player-title",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -62,14 +69,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 2.8,
-      "costUsd": 0.0056091000000000005
+      "seconds": 3.5,
+      "costUsd": 0.0055750999999999995
     },
     {
       "id": "player-joined",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -79,6 +88,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -89,28 +99,32 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.6,
-      "costUsd": 0.007915400000000001
+      "seconds": 6.1,
+      "costUsd": 0.0090585
     },
     {
       "id": "player-joined",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
-      "answer": "UNKNOWN",
+      "answer": null,
       "accepted": [
         "2010-11-22"
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
-      "turns": 1,
-      "seconds": 4.6,
-      "costUsd": 0.0073165
+      "turns": 0,
+      "seconds": 120.1,
+      "costUsd": 0,
+      "failure": "no answer within 120 s"
     },
     {
       "id": "player-rating",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -120,6 +134,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -130,11 +145,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.2,
-      "costUsd": 0.007703
+      "seconds": 6.8,
+      "costUsd": 0.0088883
     },
     {
       "id": "player-rating",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -144,14 +160,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.6,
-      "costUsd": 0.0058393
+      "seconds": 5.1,
+      "costUsd": 0.006387799999999999
     },
     {
       "id": "player-not-found",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -161,6 +179,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -171,11 +190,12 @@
       ],
       "toolErrors": 1,
       "turns": 2,
-      "seconds": 5,
-      "costUsd": 0.005952
+      "seconds": 6.9,
+      "costUsd": 0.006914399999999999
     },
     {
       "id": "player-not-found",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -185,14 +205,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4,
-      "costUsd": 0.0064366
+      "seconds": 3.8,
+      "costUsd": 0.0055046
     },
     {
       "id": "recent-wins",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -202,6 +224,7 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_recent_games",
@@ -215,11 +238,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5,
-      "costUsd": 0.0148543
+      "seconds": 7,
+      "costUsd": 0.0164106
     },
     {
       "id": "recent-wins",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -229,6 +253,7 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 0,
@@ -238,6 +263,7 @@
     },
     {
       "id": "game-opening",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -247,6 +273,7 @@
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_game",
@@ -257,11 +284,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.5,
-      "costUsd": 0.0077564
+      "seconds": 4.5,
+      "costUsd": 0.0090448
     },
     {
       "id": "game-opening",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -271,14 +299,16 @@
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
       "seconds": 3.5,
-      "costUsd": 0.005751300000000001
+      "costUsd": 0.0059273
     },
     {
       "id": "game-tenth-move",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -288,6 +318,7 @@
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_game",
@@ -298,28 +329,31 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.3,
-      "costUsd": 0.0088162
+      "seconds": 4.5,
+      "costUsd": 0.0098611
     },
     {
       "id": "game-tenth-move",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
-      "answer": null,
+      "answer": "UNKNOWN",
       "accepted": [
         "axb4"
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 8,
-      "costUsd": 0.0146559
+      "seconds": 3.3,
+      "costUsd": 0.0060659
     },
     {
       "id": "chain-last-game-first-move",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -329,6 +363,7 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_recent_games",
@@ -341,11 +376,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.2,
-      "costUsd": 0.0091518
+      "seconds": 4.6,
+      "costUsd": 0.010444600000000002
     },
     {
       "id": "chain-last-game-first-move",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -355,23 +391,26 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
       "seconds": 3.2,
-      "costUsd": 0.0055964000000000005
+      "costUsd": 0.0060209
     },
     {
       "id": "daily-puzzle",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
-      "answer": "h6h8",
+      "answer": "g5h6",
       "accepted": [
-        "h6h8"
+        "g5h6"
       ],
       "expectedTool": "get_daily_puzzle",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_daily_puzzle",
@@ -380,28 +419,31 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.4,
-      "costUsd": 0.0063571
+      "seconds": 4.1,
+      "costUsd": 0.0077948
     },
     {
       "id": "daily-puzzle",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
       "answer": "UNKNOWN",
       "accepted": [
-        "h6h8"
+        "g5h6"
       ],
       "expectedTool": "get_daily_puzzle",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.6,
-      "costUsd": 0.0057088
+      "seconds": 3.5,
+      "costUsd": 0.0060803
     },
     {
       "id": "cloud-eval-given-fen",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -411,6 +453,7 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_cloud_eval",
@@ -421,11 +464,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.7,
-      "costUsd": 0.007344400000000001
+      "seconds": 4.4,
+      "costUsd": 0.0090312
     },
     {
       "id": "cloud-eval-given-fen",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -435,14 +479,16 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.8,
-      "costUsd": 0.007916000000000001
+      "seconds": 4.4,
+      "costUsd": 0.0079165
     },
     {
       "id": "cloud-eval-from-moves",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -452,21 +498,23 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_cloud_eval",
           "input": {
-            "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"
+            "moves": "1. d4 d5 2. c4"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.4,
-      "costUsd": 0.007763300000000001
+      "seconds": 4.6,
+      "costUsd": 0.0083932
     },
     {
       "id": "cloud-eval-from-moves",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -476,14 +524,16 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.8,
-      "costUsd": 0.0074542
+      "seconds": 4.7,
+      "costUsd": 0.0072992
     },
     {
       "id": "masters-most-played",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -493,22 +543,23 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
-            "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-            "moves": 3
+            "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.6,
-      "costUsd": 0.0089379
+      "seconds": 4.3,
+      "costUsd": 0.0108691
     },
     {
       "id": "masters-most-played",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -518,14 +569,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 6.9,
-      "costUsd": 0.010021599999999999
+      "seconds": 6.1,
+      "costUsd": 0.0100441
     },
     {
       "id": "masters-game-count",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -535,22 +588,23 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
-            "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
-            "moves": 1
+            "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.3,
-      "costUsd": 0.007204800000000001
+      "seconds": 4.5,
+      "costUsd": 0.009558400000000002
     },
     {
       "id": "masters-game-count",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -560,14 +614,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.6,
-      "costUsd": 0.007443900000000001
+      "seconds": 3.4,
+      "costUsd": 0.006377900000000001
     },
     {
       "id": "masters-draw-rate",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -577,22 +633,24 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
             "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-            "moves": 1
+            "candidates": 1
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.3,
-      "costUsd": 0.007803600000000001
+      "seconds": 4.2,
+      "costUsd": 0.009351700000000001
     },
     {
       "id": "masters-draw-rate",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -602,14 +660,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.3,
-      "costUsd": 0.0064199
+      "seconds": 3.8,
+      "costUsd": 0.0065279
     },
     {
       "id": "tablebase-only-win",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -619,39 +679,43 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
             "fen": "8/8/8/1k6/8/8/1PK5/8 w - - 0 1",
-            "moves": 10
+            "candidates": 10
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.3,
-      "costUsd": 0.0086248
+      "seconds": 4.3,
+      "costUsd": 0.009633800000000001
     },
     {
       "id": "tablebase-only-win",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
-      "correct": true,
-      "answer": "Kb3",
+      "correct": false,
+      "answer": "Kc3",
       "accepted": [
         "Kb3"
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 14.4,
-      "costUsd": 0.018112999999999997
+      "seconds": 17.6,
+      "costUsd": 0.0228105
     },
     {
       "id": "tablebase-only-draw",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -661,22 +725,24 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
             "fen": "8/8/1p6/8/1P6/k7/8/1K6 w - - 0 1",
-            "moves": 10
+            "candidates": 10
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 6.1,
-      "costUsd": 0.0076058
+      "seconds": 4.5,
+      "costUsd": 0.0090241
     },
     {
       "id": "tablebase-only-draw",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -686,14 +752,16 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 21.3,
-      "costUsd": 0.024359
+      "seconds": 21.8,
+      "costUsd": 0.026587499999999997
     },
     {
       "id": "tablebase-black-holds",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -703,22 +771,24 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
             "fen": "8/8/8/8/5k2/8/4PK2/8 b - - 0 1",
-            "moves": 10
+            "candidates": 10
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.1,
-      "costUsd": 0.0081363
+      "seconds": 5.5,
+      "costUsd": 0.0091614
     },
     {
       "id": "tablebase-black-holds",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -728,39 +798,42 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 21,
-      "costUsd": 0.0241015
+      "seconds": 25.7,
+      "costUsd": 0.0329675
     },
     {
       "id": "tablebase-result",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
-      "answer": "draw",
+      "answer": "Draw",
       "accepted": [
         "draw"
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
-            "fen": "8/8/4k3/8/2r5/4P3/4K3/7R w - - 0 1",
-            "moves": 3
+            "fen": "8/8/4k3/8/2r5/4P3/4K3/7R w - - 0 1"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5,
-      "costUsd": 0.008850900000000002
+      "seconds": 4.6,
+      "costUsd": 0.009758300000000001
     },
     {
       "id": "tablebase-result",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -770,14 +843,16 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 6.1,
-      "costUsd": 0.0090241
+      "seconds": 5.8,
+      "costUsd": 0.0091411
     },
     {
       "id": "leaderboard-first",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
@@ -787,6 +862,7 @@
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_leaderboard",
@@ -798,11 +874,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.9,
-      "costUsd": 0.0070764999999999995
+      "seconds": 4.1,
+      "costUsd": 0.007210300000000001
     },
     {
       "id": "leaderboard-first",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
@@ -812,23 +889,26 @@
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.5,
-      "costUsd": 0.0058127
+      "seconds": 3.2,
+      "costUsd": 0.005860700000000001
     },
     {
       "id": "leaderboard-third-rating",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-sonnet-5-5",
       "correct": true,
-      "answer": "3329",
+      "answer": "3340",
       "accepted": [
-        "3329"
+        "3340"
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_leaderboard",
@@ -840,25 +920,27 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.3,
-      "costUsd": 0.0072017999999999995
+      "seconds": 4.4,
+      "costUsd": 0.007307000000000001
     },
     {
       "id": "leaderboard-third-rating",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-sonnet-5-5",
       "correct": false,
       "answer": "UNKNOWN",
       "accepted": [
-        "3329"
+        "3340"
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.9,
-      "costUsd": 0.006271400000000001
+      "seconds": 4.6,
+      "costUsd": 0.0067694
     }
   ]
 }

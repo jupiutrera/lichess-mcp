@@ -9,6 +9,7 @@
 import { z } from "zod";
 import { parseFen } from "./fen.js";
 import { buildUrl, HOSTS, type LichessClient } from "./lichess.js";
+import { resolvePosition, uciLineToSan } from "./position.js";
 
 export interface ToolDefinition<Shape extends z.ZodRawShape = z.ZodRawShape> {
   name: string;
@@ -30,13 +31,33 @@ const username = z
   .regex(/^[A-Za-z0-9_-]{2,30}$/, "A Lichess username has 2 to 30 letters, digits, underscores or hyphens.")
   .describe('Lichess username, for example "DrNykterstein". Not case sensitive.');
 
-const fen = z
-  .string()
-  .min(3)
-  .describe(
-    'Position in FEN, for example "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1". ' +
-      'Use "startpos" for the initial position.',
-  );
+/**
+ * A position, as a FEN, as moves from the starting position, or as moves from
+ * a FEN. Moves are played by the server, so the model does not have to write
+ * the FEN of a position it only knows as a move list.
+ */
+const position = {
+  fen: z
+    .string()
+    .optional()
+    .describe(
+      'Position in FEN, for example "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1". ' +
+        'Use "startpos" for the initial position. Leave it out when you give "moves" from the starting position.',
+    ),
+  moves: z
+    .string()
+    .optional()
+    .describe(
+      'Moves that lead to the position, in SAN or UCI, with or without move numbers, for example "1. e4 c5 2. Nf3 d6". ' +
+        'They are played from "fen", or from the starting position when "fen" is left out. ' +
+        "When the question gives a list of moves, pass them here instead of working out the FEN yourself.",
+    ),
+};
+
+/** What the tools report about a position they were given. */
+function describePosition(resolved: ReturnType<typeof resolvePosition>) {
+  return { fen: resolved.fen, sideToMove: resolved.sideToMove, movesPlayed: resolved.playedSan };
+}
 
 const PERF_TYPES = [
   "ultraBullet",
@@ -257,7 +278,7 @@ const getDailyPuzzle = defineTool({
   title: "Get the daily puzzle",
   description:
     "Today's Lichess puzzle: the position to solve in FEN, whose turn it is, the rating, the themes " +
-    "and the solution as a list of moves in UCI notation (the solver's move first, then the forced reply, and so on).",
+    "and the solution in UCI and in SAN (the solver's move first, then the forced reply, and so on).",
   inputSchema: {},
   async run(client) {
     interface ApiPuzzle {
@@ -275,6 +296,7 @@ const getDailyPuzzle = defineTool({
       fen: position?.fen,
       sideToMove: position?.sideToMove,
       solutionUci: daily.puzzle.solution,
+      solutionSan: position ? uciLineToSan(position.fen, daily.puzzle.solution) : undefined,
       fromGame: {
         url: `https://lichess.org/${daily.game.id}`,
         speed: daily.game.perf?.name,
@@ -291,9 +313,10 @@ const getCloudEval = defineTool({
     "Stockfish evaluation of a position from the Lichess cloud database, with the best line or lines. " +
     "Scores are always from White's point of view: positive favours White, negative favours Black. " +
     "Only positions that someone has analysed on Lichess are stored, mostly openings and well-known positions; " +
-    "an unknown position returns an error and is not worth retrying.",
+    "an unknown position returns an error and is not worth retrying. " +
+    "Give the position as a FEN or as the moves that lead to it.",
   inputSchema: {
-    fen,
+    ...position,
     lines: z.number().int().min(1).max(5).default(1).describe("How many best lines to return, 1 to 5."),
   },
   async run(client, args) {
@@ -302,23 +325,26 @@ const getCloudEval = defineTool({
       knodes: number;
       pvs: { moves: string; cp?: number; mate?: number }[];
     }
-    const position = parseFen(args.fen);
+    const resolved = resolvePosition(args);
     const result = await client.json<ApiEval>(
-      buildUrl(HOSTS.api, "/api/cloud-eval", { fen: position.fen, multiPv: args.lines }),
+      buildUrl(HOSTS.api, "/api/cloud-eval", { fen: resolved.fen, multiPv: args.lines }),
     );
     return {
-      fen: position.fen,
-      sideToMove: position.sideToMove,
+      ...describePosition(resolved),
       depth: result.depth,
-      lines: result.pvs.map((pv) => ({
-        evaluation: formatScore(pv),
-        centipawns: pv.cp,
-        mateIn: pv.mate,
-        movesUci: pv.moves.split(" "),
-      })),
+      lines: result.pvs.map((pv) => {
+        const movesUci = pv.moves.split(" ");
+        return {
+          evaluation: formatScore(pv),
+          centipawns: pv.cp,
+          mateIn: pv.mate,
+          movesSan: uciLineToSan(resolved.fen, movesUci),
+          movesUci,
+        };
+      }),
       note:
-        "Scores are from White's point of view. Moves are in UCI; castling is written as the king " +
-        "moving onto its own rook (e1h1 is White castling short).",
+        "Scores are from White's point of view: flip the sign for Black. In movesUci, castling is written as " +
+        "the king moving onto its own rook (e1h1 is White castling short); movesSan has it as O-O.",
     };
   },
 });
@@ -337,10 +363,11 @@ const exploreMasters = defineTool({
   description:
     "Opening statistics from over-the-board games between masters (rated 2200 or more): how often the position " +
     "was reached, how often White won, drew and lost, and the most played next moves with their own results. " +
-    "Use it to answer what theory recommends in an opening position. It covers master games only, not online games.",
+    "Use it to answer what theory recommends in an opening position. It covers master games only, not online games. " +
+    "Give the position as a FEN or as the moves that lead to it.",
   inputSchema: {
-    fen,
-    moves: z.number().int().min(1).max(12).default(5).describe("How many candidate moves to return, 1 to 12."),
+    ...position,
+    candidates: z.number().int().min(1).max(12).default(5).describe("How many candidate moves to return, 1 to 12."),
   },
   async run(client, args) {
     interface ApiStats {
@@ -357,9 +384,9 @@ const exploreMasters = defineTool({
         opening?: { eco: string; name: string } | null;
       })[];
     }
-    const position = parseFen(args.fen);
+    const resolved = resolvePosition({ fen: args.fen, moves: args.moves });
     const data = await client.json<ApiExplorer>(
-      buildUrl(HOSTS.explorer, "/masters", { fen: position.fen, moves: args.moves, topGames: 0 }),
+      buildUrl(HOSTS.explorer, "/masters", { fen: resolved.fen, moves: args.candidates, topGames: 0 }),
     );
     const total = data.white + data.draws + data.black;
     const results = (stats: ApiStats, games: number) => ({
@@ -369,8 +396,7 @@ const exploreMasters = defineTool({
     });
 
     return {
-      fen: position.fen,
-      sideToMove: position.sideToMove,
+      ...describePosition(resolved),
       opening: data.opening ? `${data.opening.eco} ${data.opening.name}` : undefined,
       games: total,
       ...results(data, total),
@@ -410,10 +436,11 @@ const probeTablebase = defineTool({
   description:
     "Perfect-play result of an endgame with 7 pieces or fewer (kings included) from the Syzygy tablebases: " +
     "whether the side to move wins, draws or loses, and every legal move with the result it leads to, best first. " +
-    'A "cursed-win" is a win that the 50-move rule turns into a draw; a "blessed-loss" is the same seen from the other side.',
+    'A "cursed-win" is a win that the 50-move rule turns into a draw; a "blessed-loss" is the same seen from the other side. ' +
+    "Give the position as a FEN or as the moves that lead to it.",
   inputSchema: {
-    fen,
-    moves: z.number().int().min(1).max(40).default(8).describe("How many moves to return, best first."),
+    ...position,
+    candidates: z.number().int().min(1).max(40).default(8).describe("How many moves to return, best first."),
   },
   async run(client, args) {
     interface ApiTablebaseMove {
@@ -432,24 +459,23 @@ const probeTablebase = defineTool({
       insufficient_material: boolean;
       moves: ApiTablebaseMove[];
     }
-    const position = parseFen(args.fen);
-    if (position.pieceCount > 7) {
+    const resolved = resolvePosition({ fen: args.fen, moves: args.moves });
+    if (resolved.pieceCount > 7) {
       throw new Error(
-        `The tablebase covers positions with 7 pieces or fewer and this one has ${position.pieceCount}. ` +
+        `The tablebase covers positions with 7 pieces or fewer and this one has ${resolved.pieceCount}. ` +
           "Use get_cloud_eval for positions with more pieces.",
       );
     }
-    const data = await client.json<ApiTablebase>(buildUrl(HOSTS.tablebase, "/standard", { fen: position.fen }));
+    const data = await client.json<ApiTablebase>(buildUrl(HOSTS.tablebase, "/standard", { fen: resolved.fen }));
     return {
-      fen: position.fen,
-      sideToMove: position.sideToMove,
+      ...describePosition(resolved),
       resultForSideToMove: data.category,
       pliesToMate: data.dtm === null ? undefined : Math.abs(data.dtm),
       checkmate: data.checkmate,
       stalemate: data.stalemate,
       insufficientMaterial: data.insufficient_material,
       legalMoves: data.moves.length,
-      moves: data.moves.slice(0, args.moves).map((move) => ({
+      moves: data.moves.slice(0, args.candidates).map((move) => ({
         san: move.san,
         uci: move.uci,
         // Lichess reports each move from the opponent's side, after the move is played.

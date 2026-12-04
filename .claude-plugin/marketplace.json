@@ -1,0 +1,12 @@
+{
+  "name": "lichess-mcp",
+  "description": "The lichess plugin: public Lichess data for Claude Code.",
+  "owner": { "name": "jupiutrera" },
+  "plugins": [
+    {
+      "name": "lichess",
+      "source": "./",
+      "description": "Read-only Lichess data (players, games, puzzles, engine evaluations, openings, tablebases) through an MCP server."
+    }
+  ]
+}

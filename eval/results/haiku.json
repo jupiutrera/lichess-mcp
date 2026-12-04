@@ -4,31 +4,36 @@
     "claude-haiku-5-5"
   ],
   "agent": "Claude Code (claude -p)",
-  "date": "2026-11-27T09:40:07.135Z",
+  "date": "2026-12-04T11:51:24.857Z",
+  "set": "main",
   "cases": 20,
+  "repeat": 1,
   "summary": [
     {
       "condition": "with-server",
       "correct": "20/20",
       "expectedTool": "20/20",
+      "loadedSkill": "0/20",
       "toolCalls": 21,
       "toolErrors": 1,
-      "medianSeconds": 4.5,
-      "totalCostUsd": 0.013
+      "medianSeconds": 4.2,
+      "totalCostUsd": 0.014
     },
     {
       "condition": "no-tools",
-      "correct": "2/20",
+      "correct": "3/20",
       "expectedTool": "0/20",
+      "loadedSkill": "0/20",
       "toolCalls": 0,
       "toolErrors": 0,
-      "medianSeconds": 3.6,
+      "medianSeconds": 3.5,
       "totalCostUsd": 0.014
     }
   ],
   "rows": [
     {
       "id": "player-title",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -38,6 +43,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -48,28 +54,31 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 3.8,
-      "costUsd": 0.00054575
+      "seconds": 3.7,
+      "costUsd": 0.00055884
     },
     {
       "id": "player-title",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
-      "correct": false,
-      "answer": "UNKNOWN",
+      "correct": true,
+      "answer": "GM",
       "accepted": [
         "GM"
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.3,
-      "costUsd": 0.0006165999999999999
+      "seconds": 4.2,
+      "costUsd": 0.0005604
     },
     {
       "id": "player-joined",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -79,6 +88,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -89,11 +99,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 3.8,
-      "costUsd": 0.0005690100000000001
+      "seconds": 4,
+      "costUsd": 0.00061899
     },
     {
       "id": "player-joined",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -103,14 +114,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.4,
-      "costUsd": 0.00045529999999999995
+      "seconds": 3,
+      "costUsd": 0.00043979999999999996
     },
     {
       "id": "player-rating",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -120,6 +133,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -130,11 +144,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 3.9,
-      "costUsd": 0.00056525
+      "seconds": 3.7,
+      "costUsd": 0.0006061100000000001
     },
     {
       "id": "player-rating",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -144,14 +159,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 2.8,
-      "costUsd": 0.0004334
+      "seconds": 2.9,
+      "costUsd": 0.0004528
     },
     {
       "id": "player-not-found",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -161,6 +178,7 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_player",
@@ -171,11 +189,12 @@
       ],
       "toolErrors": 1,
       "turns": 2,
-      "seconds": 4.5,
-      "costUsd": 0.00049867
+      "seconds": 4.4,
+      "costUsd": 0.00057321
     },
     {
       "id": "player-not-found",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -185,14 +204,16 @@
       ],
       "expectedTool": "get_player",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.2,
-      "costUsd": 0.0004389
+      "seconds": 2.7,
+      "costUsd": 0.00044880000000000007
     },
     {
       "id": "recent-wins",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -202,6 +223,7 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_recent_games",
@@ -215,11 +237,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.1,
-      "costUsd": 0.0009270400000000001
+      "seconds": 4.4,
+      "costUsd": 0.00099543
     },
     {
       "id": "recent-wins",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -229,14 +252,16 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.5,
-      "costUsd": 0.00047530000000000006
+      "seconds": 2.9,
+      "costUsd": 0.0004466
     },
     {
       "id": "game-opening",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -246,6 +271,52 @@
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_game",
+          "input": {
+            "game": "L07dBpjM"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 4.2,
+      "costUsd": 0.00066249
+    },
+    {
+      "id": "game-opening",
+      "attempt": 1,
+      "condition": "no-tools",
+      "modelId": "claude-haiku-5-5",
+      "correct": false,
+      "answer": "UNKNOWN",
+      "accepted": [
+        "A00"
+      ],
+      "expectedTool": "get_game",
+      "usedExpectedTool": false,
+      "loadedSkill": false,
+      "toolCalls": [],
+      "toolErrors": 0,
+      "turns": 1,
+      "seconds": 3.4,
+      "costUsd": 0.00046980000000000004
+    },
+    {
+      "id": "game-tenth-move",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-haiku-5-5",
+      "correct": true,
+      "answer": "axb4",
+      "accepted": [
+        "axb4"
+      ],
+      "expectedTool": "get_game",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_game",
@@ -257,51 +328,11 @@
       "toolErrors": 0,
       "turns": 2,
       "seconds": 4.8,
-      "costUsd": 0.00061439
-    },
-    {
-      "id": "game-opening",
-      "condition": "no-tools",
-      "modelId": "claude-haiku-5-5",
-      "correct": false,
-      "answer": "UNKNOWN",
-      "accepted": [
-        "A00"
-      ],
-      "expectedTool": "get_game",
-      "usedExpectedTool": false,
-      "toolCalls": [],
-      "toolErrors": 0,
-      "turns": 1,
-      "seconds": 3.3,
-      "costUsd": 0.0004579
+      "costUsd": 0.0007327200000000001
     },
     {
       "id": "game-tenth-move",
-      "condition": "with-server",
-      "modelId": "claude-haiku-5-5",
-      "correct": true,
-      "answer": "axb4",
-      "accepted": [
-        "axb4"
-      ],
-      "expectedTool": "get_game",
-      "usedExpectedTool": true,
-      "toolCalls": [
-        {
-          "name": "get_game",
-          "input": {
-            "game": "https://lichess.org/L07dBpjM"
-          }
-        }
-      ],
-      "toolErrors": 0,
-      "turns": 2,
-      "seconds": 5.2,
-      "costUsd": 0.00083684
-    },
-    {
-      "id": "game-tenth-move",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -311,14 +342,16 @@
       ],
       "expectedTool": "get_game",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.3,
-      "costUsd": 0.0005109
+      "seconds": 2.8,
+      "costUsd": 0.00028760000000000005
     },
     {
       "id": "chain-last-game-first-move",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -328,6 +361,7 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_recent_games",
@@ -340,11 +374,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.6,
-      "costUsd": 0.00064429
+      "seconds": 4.3,
+      "costUsd": 0.00071611
     },
     {
       "id": "chain-last-game-first-move",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -354,23 +389,26 @@
       ],
       "expectedTool": "get_recent_games",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.2,
-      "costUsd": 0.0004826
+      "seconds": 3.6,
+      "costUsd": 0.0004990000000000001
     },
     {
       "id": "daily-puzzle",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
-      "answer": "h6h8",
+      "answer": "g5h6",
       "accepted": [
-        "h6h8"
+        "g5h6"
       ],
       "expectedTool": "get_daily_puzzle",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_daily_puzzle",
@@ -379,28 +417,31 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.2,
-      "costUsd": 0.00048479
+      "seconds": 4,
+      "costUsd": 0.0006011400000000001
     },
     {
       "id": "daily-puzzle",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
       "answer": "UNKNOWN",
       "accepted": [
-        "h6h8"
+        "g5h6"
       ],
       "expectedTool": "get_daily_puzzle",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
       "seconds": 3.1,
-      "costUsd": 0.0004192
+      "costUsd": 0.0004961
     },
     {
       "id": "cloud-eval-given-fen",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -410,6 +451,7 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_cloud_eval",
@@ -421,11 +463,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.9,
-      "costUsd": 0.00059606
+      "seconds": 4.1,
+      "costUsd": 0.0006894900000000001
     },
     {
       "id": "cloud-eval-given-fen",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -435,14 +478,16 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 5,
-      "costUsd": 0.0006511
+      "seconds": 2.9,
+      "costUsd": 0.00046120000000000004
     },
     {
       "id": "cloud-eval-from-moves",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -452,29 +497,23 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_cloud_eval",
           "input": {
-            "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 1",
-            "lines": 1
-          }
-        },
-        {
-          "name": "explore_masters",
-          "input": {
-            "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 1",
-            "moves": 5
+            "moves": "1. d4 d5 2. c4"
           }
         }
       ],
       "toolErrors": 0,
-      "turns": 3,
-      "seconds": 5.3,
-      "costUsd": 0.0010124700000000001
+      "turns": 2,
+      "seconds": 4.2,
+      "costUsd": 0.0005948
     },
     {
       "id": "cloud-eval-from-moves",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -484,14 +523,16 @@
       ],
       "expectedTool": "get_cloud_eval",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.9,
-      "costUsd": 0.0004832
+      "seconds": 3.4,
+      "costUsd": 0.00048729999999999997
     },
     {
       "id": "masters-most-played",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -501,22 +542,24 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
             "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-            "moves": 5
+            "candidates": 5
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.3,
-      "costUsd": 0.00063166
+      "seconds": 4,
+      "costUsd": 0.00071908
     },
     {
       "id": "masters-most-played",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -526,14 +569,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.6,
-      "costUsd": 0.0005681
+      "seconds": 3.8,
+      "costUsd": 0.0007062
     },
     {
       "id": "masters-game-count",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -543,22 +588,23 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
-            "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
-            "moves": 5
+            "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.2,
-      "costUsd": 0.0006231
+      "seconds": 4.2,
+      "costUsd": 0.00066949
     },
     {
       "id": "masters-game-count",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -568,14 +614,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.4,
-      "costUsd": 0.0004706
+      "seconds": 3.5,
+      "costUsd": 0.0005252
     },
     {
       "id": "masters-draw-rate",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -585,22 +633,29 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "explore_masters",
           "input": {
-            "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-            "moves": 1
+            "moves": "1. e4 c5 2. Nf3 e6"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 c5 2. Nf3"
           }
         }
       ],
       "toolErrors": 0,
-      "turns": 2,
-      "seconds": 4.3,
-      "costUsd": 0.0005675000000000001
+      "turns": 3,
+      "seconds": 6.1,
+      "costUsd": 0.0010477300000000002
     },
     {
       "id": "masters-draw-rate",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -610,14 +665,16 @@
       ],
       "expectedTool": "explore_masters",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4,
-      "costUsd": 0.0005222
+      "seconds": 4.2,
+      "costUsd": 0.000587
     },
     {
       "id": "tablebase-only-win",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -627,22 +684,24 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
             "fen": "8/8/8/1k6/8/8/1PK5/8 w - - 0 1",
-            "moves": 8
+            "candidates": 8
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.3,
-      "costUsd": 0.0006886100000000001
+      "seconds": 4.1,
+      "costUsd": 0.0007518100000000001
     },
     {
       "id": "tablebase-only-win",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -652,14 +711,16 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 16.6,
-      "costUsd": 0.0018046
+      "seconds": 13.8,
+      "costUsd": 0.0015818
     },
     {
       "id": "tablebase-only-draw",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -669,39 +730,42 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
-            "fen": "8/8/1p6/8/1P6/k7/8/1K6 w - - 0 1",
-            "moves": 10
+            "fen": "8/8/1p6/8/1P6/k7/8/1K6 w - - 0 1"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 5.2,
-      "costUsd": 0.00059986
+      "seconds": 4.4,
+      "costUsd": 0.00069594
     },
     {
       "id": "tablebase-only-draw",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
-      "correct": true,
-      "answer": "b5",
+      "correct": false,
+      "answer": "Kc2",
       "accepted": [
         "b5"
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 21.1,
-      "costUsd": 0.0021358
+      "seconds": 19.1,
+      "costUsd": 0.0021319
     },
     {
       "id": "tablebase-black-holds",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -711,64 +775,68 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
-            "fen": "8/8/8/8/5k2/8/4PK2/8 b - - 0 1",
-            "moves": 40
+            "fen": "8/8/8/8/5k2/8/4PK2/8 b - - 0 1"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.7,
-      "costUsd": 0.0006863399999999999
+      "seconds": 4.2,
+      "costUsd": 0.00074726
     },
     {
       "id": "tablebase-black-holds",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
-      "correct": false,
-      "answer": "UNKNOWN",
+      "correct": true,
+      "answer": "Ke4",
       "accepted": [
         "Ke4"
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 14.5,
-      "costUsd": 0.001478
+      "seconds": 12.8,
+      "costUsd": 0.0014287
     },
     {
       "id": "tablebase-result",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
-      "answer": "Draw",
+      "answer": "draw",
       "accepted": [
         "draw"
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "probe_tablebase",
           "input": {
-            "fen": "8/8/4k3/8/2r5/4P3/4K3/7R w - - 0 1",
-            "moves": 3
+            "fen": "8/8/4k3/8/2r5/4P3/4K3/7R w - - 0 1"
           }
         }
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.4,
-      "costUsd": 0.00065323
+      "seconds": 3.6,
+      "costUsd": 0.00068168
     },
     {
       "id": "tablebase-result",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -778,14 +846,16 @@
       ],
       "expectedTool": "probe_tablebase",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 4.9,
-      "costUsd": 0.0006758
+      "seconds": 4.6,
+      "costUsd": 0.0007078
     },
     {
       "id": "leaderboard-first",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
@@ -795,6 +865,7 @@
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_leaderboard",
@@ -806,11 +877,12 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4,
-      "costUsd": 0.00046716
+      "seconds": 4.6,
+      "costUsd": 0.0005287
     },
     {
       "id": "leaderboard-first",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
@@ -820,23 +892,26 @@
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 3.8,
-      "costUsd": 0.0004496
+      "seconds": 4.2,
+      "costUsd": 0.000454
     },
     {
       "id": "leaderboard-third-rating",
+      "attempt": 1,
       "condition": "with-server",
       "modelId": "claude-haiku-5-5",
       "correct": true,
-      "answer": "3329",
+      "answer": "3340",
       "accepted": [
-        "3329"
+        "3340"
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": true,
+      "loadedSkill": false,
       "toolCalls": [
         {
           "name": "get_leaderboard",
@@ -848,25 +923,27 @@
       ],
       "toolErrors": 0,
       "turns": 2,
-      "seconds": 4.3,
-      "costUsd": 0.00047358000000000003
+      "seconds": 4.5,
+      "costUsd": 0.00052159
     },
     {
       "id": "leaderboard-third-rating",
+      "attempt": 1,
       "condition": "no-tools",
       "modelId": "claude-haiku-5-5",
       "correct": false,
       "answer": "UNKNOWN",
       "accepted": [
-        "3329"
+        "3340"
       ],
       "expectedTool": "get_leaderboard",
       "usedExpectedTool": false,
+      "loadedSkill": false,
       "toolCalls": [],
       "toolErrors": 0,
       "turns": 1,
-      "seconds": 2.8,
-      "costUsd": 0.0004291
+      "seconds": 5.2,
+      "costUsd": 0.0004482
     }
   ]
 }

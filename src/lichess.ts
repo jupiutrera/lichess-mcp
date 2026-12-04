@@ -47,7 +47,7 @@ export class LichessClient {
   constructor(options: ClientOptions = {}) {
     this.fetchImpl = options.fetch ?? globalThis.fetch;
     this.timeoutMs = options.timeoutMs ?? 15_000;
-    this.userAgent = options.userAgent ?? "lichess-mcp/0.1 (+https://github.com/jupiutrera/lichess-mcp)";
+    this.userAgent = options.userAgent ?? "lichess-mcp/0.2 (+https://github.com/jupiutrera/lichess-mcp)";
   }
 
   /** GET a JSON document. */

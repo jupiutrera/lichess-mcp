@@ -1,24 +1,34 @@
 /**
- * Runs the eval: every case in cases.mjs is put to a headless coding agent
- * twice, once with the Lichess MCP server as its only tool and once with no
- * tools at all, and the final answer is graded against the live API.
+ * Runs the eval: every case is put to a headless coding agent under each
+ * condition, and the final answer is graded against the live API.
  *
- *   npm run build && node eval/run.mjs [--model sonnet] [--only id,id] [--skip-baseline]
+ *   npm run build && node eval/run.mjs [--model sonnet] [--set main|hard]
+ *     [--skill] [--skip-baseline] [--repeat N] [--only id,id]
  *
- * It drives Claude Code in print mode (`claude -p`). Results are written to
- * eval/results/<model>.json and summarised on stdout.
+ * Conditions:
+ *   with-server  the Lichess MCP server as the agent's only tool
+ *   no-tools     no tools at all (left out with --skip-baseline)
+ *   with-skill   the server plus the skill in eval/skill-experiment, loaded as
+ *                a plugin with the Skill tool available (added by --skill)
+ *
+ * The main set is cases.mjs, the hard set cases-hard.mjs. It drives Claude
+ * Code in print mode (`claude -p`). Results are written to
+ * eval/results/<model>[-hard].json and summarised on stdout.
  */
 
 import { spawn } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cases } from "./cases.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const args = parseArgs(process.argv.slice(2));
 const model = args.model ?? "sonnet";
+const set = args.set ?? "main";
+if (!["main", "hard"].includes(set)) throw new Error(`--set must be main or hard, not ${set}`);
+const { cases } = await import(set === "hard" ? "./cases-hard.mjs" : "./cases.mjs");
+const repeat = Number(args.repeat ?? 1);
 const only = args.only ? new Set(args.only.split(",")) : null;
 const selected = cases.filter((testCase) => !only || only.has(testCase.id));
 
@@ -41,41 +51,59 @@ writeFileSync(
 const emptyMcpConfigFile = join(workDir, "mcp-empty.json");
 writeFileSync(emptyMcpConfigFile, JSON.stringify({ mcpServers: {} }));
 
+// The skill is loaded as a plugin that holds the skill and nothing else, so the
+// server comes from the same --mcp-config in both conditions and the skill is
+// the only difference between with-server and with-skill.
+const skillPluginDir = join(workDir, "skill-plugin");
+rmSync(skillPluginDir, { recursive: true, force: true });
+mkdirSync(join(skillPluginDir, ".claude-plugin"), { recursive: true });
+writeFileSync(join(skillPluginDir, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "lichess", version: "0.0.0-eval" }));
+mkdirSync(join(skillPluginDir, "skills", "lichess"), { recursive: true });
+cpSync(join(here, "skill-experiment", "SKILL.md"), join(skillPluginDir, "skills", "lichess", "SKILL.md"));
+
 const conditions = [
   { name: "with-server", mcpConfig: mcpConfigFile, allowed: ["mcp__lichess"] },
+  ...(args.skill
+    ? [{ name: "with-skill", mcpConfig: mcpConfigFile, allowed: ["mcp__lichess", "Skill"], tools: "Skill", pluginDir: skillPluginDir }]
+    : []),
   ...(args["skip-baseline"] ? [] : [{ name: "no-tools", mcpConfig: emptyMcpConfigFile, allowed: [] }]),
 ];
 
 const rows = [];
-for (const testCase of selected) {
-  for (const condition of conditions) {
-    const before = await testCase.truth();
-    const run = await askAgent(testCase.question, condition);
-    const after = await testCase.truth();
-    const accepted = [...new Set([...before, ...after].map(String))];
+for (let attempt = 1; attempt <= repeat; attempt += 1) {
+  for (const testCase of selected) {
+    for (const condition of conditions) {
+      const before = await testCase.truth();
+      const run = await askAgent(testCase.question, condition);
+      const after = await testCase.truth();
+      const accepted = [...new Set([...before, ...after].map(String))];
 
-    const answer = extractAnswer(run.text);
-    const correct = answer !== null && testCase.grade(answer, accepted);
-    const usedExpectedTool = run.toolCalls.some((call) => call.name === testCase.tool);
-    rows.push({
-      id: testCase.id,
-      condition: condition.name,
-      modelId: run.modelId,
-      correct,
-      answer,
-      accepted,
-      expectedTool: testCase.tool,
-      usedExpectedTool,
-      toolCalls: run.toolCalls,
-      toolErrors: run.toolErrors,
-      turns: run.turns,
-      seconds: run.seconds,
-      costUsd: run.costUsd,
-      failure: run.failure,
-    });
-    const mark = correct ? "PASS" : "FAIL";
-    const calls = run.toolCalls.map((call) => call.name).join(" > ") || "-";
-    console.log(`${mark}  ${condition.name.padEnd(11)}  ${testCase.id.padEnd(28)}  answer=${answer}  accepted=${accepted.join("|")}  tools=${calls}`);
+      const answer = extractAnswer(run.text);
+      const correct = answer !== null && testCase.grade(answer, accepted);
+      const usedExpectedTool = run.toolCalls.some((call) => call.name === testCase.tool);
+      const loadedSkill = run.toolCalls.some((call) => call.name === "Skill");
+      rows.push({
+        id: testCase.id,
+        attempt,
+        condition: condition.name,
+        modelId: run.modelId,
+        correct,
+        answer,
+        accepted,
+        expectedTool: testCase.tool,
+        usedExpectedTool,
+        loadedSkill,
+        toolCalls: run.toolCalls,
+        toolErrors: run.toolErrors,
+        turns: run.turns,
+        seconds: run.seconds,
+        costUsd: run.costUsd,
+        failure: run.failure,
+      });
+      const mark = correct ? "PASS" : "FAIL";
+      const calls = run.toolCalls.map((call) => call.name).join(" > ") || "-";
+      console.log(`${mark}  ${condition.name.padEnd(11)}  ${testCase.id.padEnd(28)}  answer=${answer}  accepted=${accepted.join("|")}  tools=${calls}`);
+    }
   }
 }
 
@@ -86,13 +114,15 @@ const output = {
   modelIds: [...new Set(rows.map((row) => row.modelId).filter(Boolean))],
   agent: "Claude Code (claude -p)",
   date: new Date().toISOString(),
+  set,
   cases: selected.length,
+  repeat,
   summary,
   rows,
 };
 const resultsDir = join(here, "results");
 mkdirSync(resultsDir, { recursive: true });
-const file = join(resultsDir, `${model.replace(/[^a-z0-9.-]/gi, "_")}.json`);
+const file = join(resultsDir, `${model.replace(/[^a-z0-9.-]/gi, "_")}${set === "hard" ? "-hard" : ""}.json`);
 if (!only) writeFileSync(file, `${JSON.stringify(output, null, 2)}\n`);
 
 console.log("");
@@ -109,7 +139,9 @@ function summarise(condition) {
     condition,
     correct: `${subset.filter((row) => row.correct).length}/${subset.length}`,
     expectedTool: `${subset.filter((row) => row.usedExpectedTool).length}/${subset.length}`,
-    toolCalls: sum((row) => row.toolCalls.length),
+    loadedSkill: `${subset.filter((row) => row.loadedSkill).length}/${subset.length}`,
+    // Calls to the Lichess tools only; loading the skill is counted above.
+    toolCalls: sum((row) => row.toolCalls.filter((call) => call.name !== "Skill").length),
     toolErrors: sum((row) => row.toolErrors),
     medianSeconds: round(median(subset.map((row) => row.seconds)), 1),
     totalCostUsd: round(sum((row) => row.costUsd), 3),
@@ -138,13 +170,14 @@ function askAgent(question, condition) {
     "--verbose",
     "--no-session-persistence",
     "--system-prompt-file", systemPromptFile,
-    "--tools", "",
+    "--tools", condition.tools ?? "",
     "--strict-mcp-config",
     "--mcp-config", condition.mcpConfig,
     "--setting-sources", "",
     "--max-turns", "12",
   ];
   if (condition.allowed.length > 0) cliArgs.push("--allowedTools", condition.allowed.join(","));
+  if (condition.pluginDir) cliArgs.push("--plugin-dir", condition.pluginDir);
 
   return new Promise((resolvePromise) => {
     const started = Date.now();

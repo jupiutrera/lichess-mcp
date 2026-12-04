@@ -1,0 +1,1910 @@
+{
+  "model": "sonnet",
+  "modelIds": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "Claude Code (claude -p)",
+  "date": "2026-12-04T11:18:23.444Z",
+  "set": "hard",
+  "cases": 10,
+  "repeat": 3,
+  "summary": [
+    {
+      "condition": "with-server",
+      "correct": "30/30",
+      "expectedTool": "30/30",
+      "loadedSkill": "0/30",
+      "toolCalls": 39,
+      "toolErrors": 0,
+      "medianSeconds": 6.5,
+      "totalCostUsd": 0.283
+    },
+    {
+      "condition": "with-skill",
+      "correct": "30/30",
+      "expectedTool": "30/30",
+      "loadedSkill": "26/30",
+      "toolCalls": 44,
+      "toolErrors": 0,
+      "medianSeconds": 8,
+      "totalCostUsd": 1.069
+    }
+  ],
+  "rows": [
+    {
+      "id": "moves-masters-top",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.5,
+      "costUsd": 0.009234
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 8.9,
+      "costUsd": 0.0373939
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.5,
+      "costUsd": 0.0100751
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.1,
+      "costUsd": 0.037941699999999995
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.6,
+      "costUsd": 0.0120413
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 8.3,
+      "costUsd": 0.0383576
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.4,
+      "costUsd": 0.008904200000000001
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 12.1,
+      "costUsd": 0.0376157
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 11.5,
+      "costUsd": 0.00768
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 11.4,
+      "costUsd": 0.032833
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 9.1,
+      "costUsd": 0.013063000000000002
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.3,
+      "costUsd": 0.0399847
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.1,
+      "costUsd": 0.0062774
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.7,
+      "costUsd": 0.031665200000000004
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.2,
+      "costUsd": 0.007216200000000001
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.3,
+      "costUsd": 0.0326023
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.6,
+      "costUsd": 0.0073999
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.2,
+      "costUsd": 0.0208968
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 8,
+      "costUsd": 0.0137997
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 1,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 7,
+      "seconds": 13.8,
+      "costUsd": 0.042590499999999996
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.8,
+      "costUsd": 0.0091038
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.5,
+      "costUsd": 0.035936499999999996
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.5,
+      "costUsd": 0.009566500000000002
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+            "moves": 5
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+            "moves": 3
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 8,
+      "seconds": 22.5,
+      "costUsd": 0.0647678
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.3,
+      "costUsd": 0.0112468
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.3,
+      "costUsd": 0.0378164
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6,
+      "costUsd": 0.008679599999999999
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.1,
+      "costUsd": 0.0343919
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.2,
+      "costUsd": 0.0073066
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 6.8,
+      "costUsd": 0.0327935
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.7,
+      "costUsd": 0.0127971
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 8.8,
+      "costUsd": 0.039722499999999994
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5,
+      "costUsd": 0.006412299999999999
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.1,
+      "costUsd": 0.032344300000000006
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.6,
+      "costUsd": 0.007440300000000001
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 6.7,
+      "costUsd": 0.0323541
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.8,
+      "costUsd": 0.0073268000000000005
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6,
+      "costUsd": 0.020554999999999997
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 7.8,
+      "costUsd": 0.013895399999999999
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 2,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 6.5,
+      "costUsd": 0.027851300000000002
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.9,
+      "costUsd": 0.0089903
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.5,
+      "costUsd": 0.037878400000000007
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.3,
+      "costUsd": 0.0092729
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 12.6,
+      "costUsd": 0.046199699999999996
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 8.4,
+      "costUsd": 0.0110968
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 6",
+            "moves": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 10,
+      "costUsd": 0.0412706
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.7,
+      "costUsd": 0.0088231
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 5"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.4,
+      "costUsd": 0.0345773
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 4.6,
+      "costUsd": 0.007225799999999999
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 6.2,
+      "costUsd": 0.0328508
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.8,
+      "costUsd": 0.0133046
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "explore_masters",
+          "input": {
+            "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+            "moves": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 9.2,
+      "costUsd": 0.0399496
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5,
+      "costUsd": 0.006072299999999999
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 7.3,
+      "costUsd": 0.031690499999999996
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.1,
+      "costUsd": 0.006988
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 6.7,
+      "costUsd": 0.0328626
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.4,
+      "costUsd": 0.0073658000000000005
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": true,
+      "toolCalls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "lichess:lichess"
+          }
+        },
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "moves": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 4,
+      "seconds": 6.5,
+      "costUsd": 0.0331315
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 6.4,
+      "costUsd": 0.0140224
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 3,
+      "condition": "with-skill",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 6.7,
+      "costUsd": 0.027894699999999994
+    }
+  ]
+}
