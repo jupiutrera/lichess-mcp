@@ -1,0 +1,864 @@
+{
+  "model": "sonnet",
+  "modelIds": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "Claude Code (claude -p)",
+  "date": "2026-12-04T11:37:16.136Z",
+  "set": "hard",
+  "cases": 10,
+  "repeat": 3,
+  "summary": [
+    {
+      "condition": "with-server",
+      "correct": "30/30",
+      "expectedTool": "30/30",
+      "loadedSkill": "0/30",
+      "toolCalls": 39,
+      "toolErrors": 0,
+      "medianSeconds": 6.8,
+      "totalCostUsd": 0.292
+    }
+  ],
+  "rows": [
+    {
+      "id": "moves-masters-top",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 9.2,
+      "costUsd": 0.0235363
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.1,
+      "costUsd": 0.0102752
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 O-O",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6,
+      "costUsd": 0.0086476
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.2,
+      "costUsd": 0.009266
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.1,
+      "costUsd": 0.0094348
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e6 2. d4 d5 3. Nc3",
+            "candidates": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 9.4,
+      "costUsd": 0.013675600000000001
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.9,
+      "costUsd": 0.0078038000000000005
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.9,
+      "costUsd": 0.007608500000000001
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6,
+      "costUsd": 0.0095207
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 1,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 8.1,
+      "costUsd": 0.0153977
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.1,
+      "costUsd": 0.0094218
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.4,
+      "costUsd": 0.008378700000000001
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 O-O",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.6,
+      "costUsd": 0.0073401000000000004
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.7,
+      "costUsd": 0.007909300000000001
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7,
+      "costUsd": 0.0080134
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e6 2. d4 d5 3. Nc3",
+            "candidates": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.2,
+      "costUsd": 0.013033200000000002
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.8,
+      "costUsd": 0.0066379
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.8,
+      "costUsd": 0.006391300000000001
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "candidates": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 7.1,
+      "costUsd": 0.0076381999999999995
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 2,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 9,
+      "costUsd": 0.0142033
+    },
+    {
+      "id": "moves-masters-top",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "e3",
+      "accepted": [
+        "e3"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.8,
+      "costUsd": 0.0092197
+    },
+    {
+      "id": "moves-masters-white-pct",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "26.2",
+      "accepted": [
+        "26.18634151431361"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.8,
+      "costUsd": 0.0084404
+    },
+    {
+      "id": "moves-castled-count",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "2252",
+      "accepted": [
+        "2252"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 O-O",
+            "candidates": 1
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.3,
+      "costUsd": 0.0073524
+    },
+    {
+      "id": "moves-eval-black-view",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.16",
+      "accepted": [
+        "-0.16"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.4,
+      "costUsd": 0.0077746000000000004
+    },
+    {
+      "id": "fen-eval-side-to-move",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "-0.22",
+      "accepted": [
+        "-0.22"
+      ],
+      "expectedTool": "get_cloud_eval",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_cloud_eval",
+          "input": {
+            "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.2,
+      "costUsd": 0.0075183
+    },
+    {
+      "id": "masters-best-black-reply",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Nc6",
+      "accepted": [
+        "Nc6"
+      ],
+      "expectedTool": "explore_masters",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "explore_masters",
+          "input": {
+            "moves": "1. e4 e6 2. d4 d5 3. Nc3",
+            "candidates": 12
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 6.9,
+      "costUsd": 0.0125548
+    },
+    {
+      "id": "puzzle-first-san",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qh6",
+      "accepted": [
+        "Qh6"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5,
+      "costUsd": 0.0066678
+    },
+    {
+      "id": "puzzle-reply-san",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "Qxf1+",
+      "accepted": [
+        "Qxf1+"
+      ],
+      "expectedTool": "get_daily_puzzle",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_daily_puzzle",
+          "input": {}
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.2,
+      "costUsd": 0.0068713
+    },
+    {
+      "id": "tablebase-mate-in-moves",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "14",
+      "accepted": [
+        "14"
+      ],
+      "expectedTool": "probe_tablebase",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "probe_tablebase",
+          "input": {
+            "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+            "candidates": 3
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 2,
+      "seconds": 5.7,
+      "costUsd": 0.0076772
+    },
+    {
+      "id": "chain-leaders-blitz",
+      "attempt": 3,
+      "condition": "with-server",
+      "modelId": "claude-sonnet-5-5",
+      "correct": true,
+      "answer": "powerfulfighter111",
+      "accepted": [
+        "powerfulfighter111"
+      ],
+      "expectedTool": "get_leaderboard",
+      "usedExpectedTool": true,
+      "loadedSkill": false,
+      "toolCalls": [
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "bullet",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_leaderboard",
+          "input": {
+            "perfType": "rapid",
+            "count": 1
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "powerfulfighter111"
+          }
+        },
+        {
+          "name": "get_player",
+          "input": {
+            "username": "Unicorn7Love"
+          }
+        }
+      ],
+      "toolErrors": 0,
+      "turns": 5,
+      "seconds": 7.2,
+      "costUsd": 0.0141055
+    }
+  ]
+}

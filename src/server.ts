@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { LichessClient, type ClientOptions } from "./lichess.js";
 import { tools } from "./tools.js";
 
-export const SERVER_INFO = { name: "lichess-mcp", version: "0.1.0" } as const;
+export const SERVER_INFO = { name: "lichess-mcp", version: "0.2.0" } as const;
 
 /**
  * Builds the MCP server. Every tool is read-only and talks to a public API,

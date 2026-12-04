@@ -30,9 +30,15 @@ describe("live Lichess API", async () => {
   });
 
   it("explore_masters", async () => {
-    const { data } = await call(client, "explore_masters", { fen: "startpos", moves: 3 });
+    const { data } = await call(client, "explore_masters", { fen: "startpos", candidates: 3 });
     expect(data.games).toBeGreaterThan(1_000_000);
     expect(data.moves).toHaveLength(3);
+  });
+
+  it("explore_masters from a list of moves", async () => {
+    const { data } = await call(client, "explore_masters", { moves: "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6" });
+    expect(data.opening).toMatch(/Najdorf/);
+    expect(data.games).toBeGreaterThan(10_000);
   });
 
   it("probe_tablebase", async () => {

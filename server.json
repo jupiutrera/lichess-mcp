@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jupiutrera/lichess-mcp",
+  "title": "Lichess",
+  "description": "Read-only public Lichess data: players, games, puzzles, engine evals, openings, tablebases.",
+  "repository": {
+    "url": "https://github.com/jupiutrera/lichess-mcp",
+    "source": "github",
+    "id": "1474242506"
+  },
+  "websiteUrl": "https://github.com/jupiutrera/lichess-mcp",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@jupiutrera/lichess-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -8,20 +8,7 @@
  * accepted, because live data (a rating, a leaderboard) can change in between.
  */
 
-const UA = { "User-Agent": "lichess-mcp-eval/0.1 (+https://github.com/jupiutrera/lichess-mcp)" };
-
-async function get(url, accept = "application/json") {
-  const response = await fetch(url, { headers: { ...UA, Accept: accept } });
-  if (!response.ok) throw new Error(`${url} -> HTTP ${response.status}`);
-  return response.text();
-}
-const json = async (url, accept) => JSON.parse(await get(url, accept));
-const ndjson = async (url) =>
-  (await get(url, "application/x-ndjson"))
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => JSON.parse(line));
-const q = (fen) => encodeURIComponent(fen);
+import { graders, json, ndjson, q } from "./lichess-api.mjs";
 
 const tablebase = (fen) => json(`https://tablebase.lichess.ovh/standard?fen=${q(fen)}`);
 /** Moves after which the opponent is in the given tablebase category. */
@@ -32,25 +19,6 @@ const SICILIAN_NF3 = "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -
 const KINGS_INDIAN = "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4";
 const ITALIAN = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3";
 const GAME = "L07dBpjM";
-
-/** Graders. Each takes the text after "ANSWER:" and the list of accepted values. */
-export const graders = {
-  /** The answer, ignoring case, spaces and check marks, is one of the accepted values. */
-  exact: (answer, accepted) => accepted.some((value) => normalize(answer) === normalize(value)),
-  /** The answer contains one of the accepted values as a whole word. */
-  contains: (answer, accepted) =>
-    accepted.some((value) => new RegExp(`(^|[^a-z0-9])${escape(normalize(value))}($|[^a-z0-9])`).test(normalize(answer))),
-  /** The first number in the answer is within `tolerance` of an accepted value. */
-  number:
-    (tolerance = 0) =>
-    (answer, accepted) => {
-      const match = /-?\d+(?:\.\d+)?/.exec(answer.replace(/(?<=\d),(?=\d{3})/g, ""));
-      return match !== null && accepted.some((value) => Math.abs(Number(match[0]) - Number(value)) <= tolerance);
-    },
-};
-
-const normalize = (text) => String(text).toLowerCase().replace(/[\s+#!?.]/g, "");
-const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const cases = [
   {

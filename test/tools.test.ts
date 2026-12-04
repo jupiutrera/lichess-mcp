@@ -212,6 +212,7 @@ describe("get_daily_puzzle", () => {
 
     expect(data.sideToMove).toBe("white");
     expect(data.solutionUci).toEqual(["h6h8", "g8h8", "g6f7"]);
+    expect(data.solutionSan).toEqual(["Rh8+", "Kxh8", "Qxf7"]);
     expect(data.url).toBe("https://lichess.org/training/9jL9E");
   });
 });
@@ -237,6 +238,7 @@ describe("get_cloud_eval", () => {
 
     expect(data.lines.map((line: any) => line.evaluation)).toEqual(["+0.22", "-1.35", "Black mates in 3"]);
     expect(data.lines[0].movesUci).toEqual(["e7e5", "g1f3"]);
+    expect(data.lines[0].movesSan).toEqual(["e5", "Nf3"]);
     expect(data.sideToMove).toBe("black");
     expect(lichess.requests[0]?.url.searchParams.get("multiPv")).toBe("3");
   });
@@ -252,6 +254,31 @@ describe("get_cloud_eval", () => {
 
     expect(result.isError).toBe(true);
     expect(result.text).toBe("No cloud evaluation available for that position.");
+  });
+
+  it("plays a list of moves and asks Lichess about the position they lead to", async () => {
+    const lichess = fakeLichess({ "/api/cloud-eval": { body: { depth: 50, knodes: 1, pvs: [{ moves: "b7b5 a4b3", cp: 16 }] } } });
+    const client = await connect(lichess.fetch);
+
+    const { data } = await call(client, "get_cloud_eval", { moves: "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O" });
+
+    expect(lichess.requests[0]?.url.searchParams.get("fen")).toBe(
+      "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+    );
+    expect(data.sideToMove).toBe("black");
+    expect(data.movesPlayed).toHaveLength(9);
+    expect(data.lines[0].movesSan).toEqual(["b5", "Bb3"]);
+  });
+
+  it("names an illegal move before the network", async () => {
+    const lichess = fakeLichess({});
+    const client = await connect(lichess.fetch);
+
+    const result = await call(client, "get_cloud_eval", { moves: "1. e4 e5 2. Ke3" });
+
+    expect(result.isError).toBe(true);
+    expect(result.text).toMatch(/Move 3, "Ke3", is not legal after 1\. e4 e5/);
+    expect(lichess.requests).toHaveLength(0);
   });
 
   it("catches a malformed FEN before the network", async () => {
@@ -284,7 +311,7 @@ describe("explore_masters", () => {
     });
     const client = await connect(lichess.fetch);
 
-    const { data } = await call(client, "explore_masters", { fen: E4_FEN, moves: 2 });
+    const { data } = await call(client, "explore_masters", { fen: E4_FEN, candidates: 2 });
 
     expect(lichess.requests[0]?.url.host).toBe("explorer.lichess.ovh");
     expect(data).toMatchObject({ games: 1000, whiteWinsPct: 30, drawsPct: 50, blackWinsPct: 20 });
@@ -328,7 +355,7 @@ describe("probe_tablebase", () => {
       }).fetch,
     );
 
-    const { data } = await call(client, "probe_tablebase", { fen: "8/8/8/8/8/2k5/8/2KQ4 w - - 0 1", moves: 2 });
+    const { data } = await call(client, "probe_tablebase", { fen: "8/8/8/8/8/2k5/8/2KQ4 w - - 0 1", candidates: 2 });
 
     expect(data.resultForSideToMove).toBe("win");
     expect(data.pliesToMate).toBe(7);
